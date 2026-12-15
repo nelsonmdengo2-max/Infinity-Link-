@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/prisma";
+import { isUuid } from "@/lib/ids";
 import { getSession } from "@/lib/auth";
 import { notifyUser } from "@/lib/notify";
 
@@ -30,6 +31,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (pro.status !== "APPROVED") throw new HttpError("Only approved professionals can quote", 403);
 
     const { id } = await params;
+    if (!isUuid(id)) throw new HttpError("Invalid request id", 400);
     const pr = await db.projectRequest.findUnique({ where: { id } });
     if (!pr) throw new HttpError("Project request not found", 404);
     if (pr.status !== "OPEN" && pr.status !== "QUOTATIONS_RECEIVED") throw new HttpError("Request is closed", 400);

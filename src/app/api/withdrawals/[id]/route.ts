@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { FINANCE_ROLES } from "@/lib/constants";
+import { isUuid } from "@/lib/ids";
 import { postLedgerEntries } from "@/lib/ledger";
 import { formatTZS } from "@/lib/money";
 import { notifyUser, audit } from "@/lib/notify";
@@ -32,6 +33,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       throw new HttpError("Finance role required", 403);
     }
     const { id } = await params;
+    if (!isUuid(id)) throw new HttpError("Invalid payout id", 400);
     const body = (await req.json()) as { action?: string; note?: string };
     const payout = await db.payout.findUnique({ where: { id } });
     if (!payout) throw new HttpError("Withdrawal not found", 404);

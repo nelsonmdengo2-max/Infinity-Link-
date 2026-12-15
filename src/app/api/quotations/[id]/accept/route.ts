@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { nextBookingNumber } from "@/lib/ids";
+import { nextBookingNumber, isUuid } from "@/lib/ids";
 import { resolveCommissionRate } from "@/lib/ledger";
 import { notifyUser } from "@/lib/notify";
 
@@ -28,6 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const session = await getSession();
     if (!session) throw new HttpError("Login required", 401);
     const { id } = await params;
+    if (!isUuid(id)) throw new HttpError("Invalid quotation id", 400);
     const quotation = await db.quotation.findUnique({
       where: { id },
       include: { projectRequest: true, professionalProfile: true },

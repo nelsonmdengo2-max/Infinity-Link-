@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { VENDOR_ORDER_TRANSITIONS, DELIVERY_STATUS } from "@/lib/constants";
+import { isUuid } from "@/lib/ids";
 import { notifyUser } from "@/lib/notify";
 
 class HttpError extends Error {
@@ -61,6 +62,7 @@ export async function PATCH(req: NextRequest) {
     const vendor = session.vendorProfile;
 
     const body = (await req.json()) as { vendorOrderId?: string; action?: string; deliveryStatus?: string; note?: string };
+    if (body.vendorOrderId !== undefined && !isUuid(body.vendorOrderId)) throw new HttpError("Invalid vendor order id", 400);
     const vo = await db.vendorOrder.findUnique({
       where: { id: body.vendorOrderId ?? "" },
       include: { order: { select: { id: true, userId: true } }, delivery: true },

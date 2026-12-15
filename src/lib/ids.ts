@@ -82,3 +82,10 @@ export function newPaymentReference(prefix = 'ILP'): string {
 export function newIdempotencyKey(scope: string): string {
   return `${scope}-${crypto.randomUUID()}`;
 }
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** True when the value is a well-formed UUID (guards Prisma from 500s on malformed ids). */
+export function isUuid(value: string | null | undefined): value is string {
+  return typeof value === "string" && UUID_RE.test(value);
+}

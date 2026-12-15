@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/prisma";
+import { isUuid } from "@/lib/ids";
 import { getSession } from "@/lib/auth";
 import { ADMIN_ROLES } from "@/lib/constants";
 
@@ -28,6 +29,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const session = await getSession();
     if (!session) throw new HttpError("Login required", 401);
     const { id } = await params;
+    if (!isUuid(id)) throw new HttpError("Invalid product id", 400);
     const body = (await req.json()) as { action?: string; status?: string; priceMinor?: number; stockQty?: number };
 
     const product = await db.product.findUnique({ where: { id }, include: { inventory: true } });
