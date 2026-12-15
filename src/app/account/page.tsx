@@ -188,7 +188,7 @@ export default async function AccountPage() {
               <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${n.readAt ? "bg-slate-300" : "bg-teal-500"}`} />
               <div className="min-w-0"><div className="text-sm font-semibold text-navy-900">{n.title}</div><div className="text-xs text-slate-500 line-clamp-1">{n.body}</div></div>
               <span className="ml-auto text-xs text-slate-400 whitespace-nowrap">{new Date(n.createdAt).toLocaleDateString("en-GB")}</span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
