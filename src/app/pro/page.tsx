@@ -41,6 +41,20 @@ export default async function ProOverview() {
       base="Professional"
       title="Professional Overview"
     >
+      <section className="mb-6 flex flex-wrap items-center gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="h-20 w-20 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+          {pro.avatarUrl ? <img src={pro.avatarUrl} alt={pro.displayName} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-2xl text-slate-400">{pro.displayName.slice(0,1).toUpperCase()}</div>}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Professional profile</p>
+          <h2 className="mt-1 text-xl font-bold text-navy-900">{pro.displayName}</h2>
+          <p className="mt-1 text-sm text-slate-500">{pro.headline ?? "Manage your services, bookings and client requests."}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${pro.status === "APPROVED" ? "bg-teal-50 text-teal-700" : "bg-amber-50 text-amber-700"}`}>{statusLabel(pro.status)}</span>
+          <Link href="/professionals" className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">View marketplace</Link>
+        </div>
+      </section>
       {pro.status !== "APPROVED" ? (
         <div className="card-il p-6 bg-amber-50 border-amber-200">
           <div className="font-bold text-navy-900">Application status: {statusLabel(pro.status)}</div>
