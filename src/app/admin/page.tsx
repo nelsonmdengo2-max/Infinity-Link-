@@ -87,7 +87,8 @@ export default async function AdminOverview() {
         <Link href="/admin/commission-rules" className="text-brand-600 font-semibold text-sm inline-block mt-2">Manage rules →</Link>
       </div>
 
-      <div className="mb-3"><h2 className="text-sm font-bold text-navy-900">Needs your attention</h2><p className="text-xs text-slate-500">Items waiting for review</p></div>\n      <div className="grid md:grid-cols-3 gap-4">
+      <div className="mb-3"><h2 className="text-sm font-bold text-navy-900">Needs your attention</h2><p className="text-xs text-slate-500">Items waiting for review</p></div>
+      <div className="grid md:grid-cols-3 gap-4">
         <QueueCard title="Vendor applications" items={pendingVendorsList.map((v) => `${v.businessName} — ${v.user.name}`)} href="/admin/approvals" />
         <QueueCard title="Professional applications" items={pendingProsList.map((p) => `${p.displayName} — ${p.user.name}`)} href="/admin/approvals" />
         <QueueCard title="Products to moderate" items={pendingProductsList.map((p) => p.title)} href="/admin/approvals" />
