@@ -18,7 +18,7 @@ export function SubmitButton({
 }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} aria-busy={pending} className={buttonClasses(variant, size, className)}>
+    <button type="submit" disabled={pending} aria-busy={pending} className={buttonClasses(variant, size, className)} {...rest}>
       {pending ? (
         <span className="inline-flex items-center justify-center gap-2">
           <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
