@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { Facebook, Instagram, Linkedin, Youtube, Mail, MapPin, Phone, ArrowUpRight, Store, HardHat, ShoppingBag } from 'lucide-react';
+import { Mail, MapPin, Phone, ArrowUpRight, Store, HardHat, ShoppingBag } from 'lucide-react';
 import { getT } from '@/lib/i18n';
 import { Logo } from '@/components/logo';
 
 const socialLinks = [
-  { label: 'Facebook', href: 'https://www.facebook.com/', Icon: Facebook },
-  { label: 'Instagram', href: 'https://www.instagram.com/', Icon: Instagram },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/', Icon: Linkedin },
-  { label: 'YouTube', href: 'https://www.youtube.com/', Icon: Youtube },
+  { label: 'Facebook', href: 'https://www.facebook.com/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/' },
 ];
 
 export async function SiteFooter() {
@@ -29,10 +29,10 @@ export async function SiteFooter() {
             <div className="mt-6">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300">Follow Infinity Link</p>
               <div className="mt-3 flex items-center gap-2.5">
-                {socialLinks.map(({ label, href, Icon }) => (
+                {socialLinks.map(({ label, href }) => (
                   <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}
                     className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:-translate-y-0.5 hover:border-teal-300/50 hover:bg-teal-300/10 hover:text-teal-200">
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <SocialMark label={label} />
                   </a>
                 ))}
               </div>
@@ -85,4 +85,11 @@ export async function SiteFooter() {
       </div>
     </footer>
   );
+}
+
+function SocialMark({ label }: { label: string }) {
+  if (label === 'Facebook') return <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.1H7.7V13h2.7v8h3.1Z" /></svg>;
+  if (label === 'Instagram') return <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-none stroke-current" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.7" r="1" className="fill-current stroke-none" /></svg>;
+  if (label === 'LinkedIn') return <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true"><path d="M5.2 8.6a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.7 10h3v10h-3V10Zm5 0h2.9v1.4h.1c.4-.8 1.4-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V20h-3v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-3V10Z" /></svg>;
+  return <svg viewBox="0 0 24 24" className="h-[19px] w-[19px] fill-current" aria-hidden="true"><path d="M23.2 7a3 3 0 0 0-2.1-2.1C19.3 4.4 12 4.4 12 4.4s-7.3 0-9.1.5A3 3 0 0 0 .8 7 31 31 0 0 0 .3 12a31 31 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.8.5 9.1.5 9.1.5s7.3 0 9.1-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z" /></svg>;
 }
