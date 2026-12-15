@@ -4,13 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShoppingCart, MessageCircle } from "lucide-react";
 
-export function AddToCartButtons({ productId, inStock, loggedIn }: { productId: string; inStock: boolean; loggedIn: boolean }) {
+export function AddToCartButtons({ productId, slug, inStock, loggedIn }: { productId: string; slug: string; inStock: boolean; loggedIn: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
   async function add(goCheckout: boolean) {
-    if (!loggedIn) { router.push(`/login?next=/product`); return; }
+    if (!loggedIn) { router.push(`/login?next=${encodeURIComponent(`/product/${slug}`)}`); return; }
     setBusy(true);
     const res = await fetch("/api/cart", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId, qty: 1 }) });
     const data = await res.json();
