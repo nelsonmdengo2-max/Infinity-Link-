@@ -10,8 +10,8 @@ export async function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <span className="inline-flex items-center rounded-xl bg-white/95 px-3.5 py-2.5">
-              <Logo height={44} />
+            <span className="inline-flex items-center">
+              <Logo height={64} />
             </span>
             <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">{t('footer.tagline')}</p>
             <div className="mt-5 space-y-2 text-sm text-slate-400">
