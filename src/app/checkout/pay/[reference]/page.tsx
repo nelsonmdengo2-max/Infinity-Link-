@@ -4,8 +4,6 @@ import { CreditCard, Lock, ShieldCheck, XCircle } from 'lucide-react';
 import { db } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { formatTZS } from '@/lib/money';
-import { paySuccessAction, payFailAction } from '@/lib/actions/checkout';
-import { SubmitButton } from '@/components/submit-button';
 import { StatusBadge } from '@/components/status-badge';
 import { LinkButton } from '@/components/ui/button';
 import { PageSkeleton } from '@/components/page-skeleton';
@@ -153,18 +151,10 @@ export default async function PayPage({
           </div>
 
           <div className="mt-5 space-y-2.5">
-            <form action={paySuccessAction}>
-              <input type="hidden" name="reference" value={intent.reference} />
-              <SubmitButton variant="accent" size="lg" className="w-full" pendingLabel="Confirming payment...">
-                Simulate Successful Payment
-              </SubmitButton>
-            </form>
-            <form action={payFailAction}>
-              <input type="hidden" name="reference" value={intent.reference} />
-              <SubmitButton variant="outline" className="w-full !border-rose-300 !text-rose-600 hover:!border-rose-500" pendingLabel="Failing payment...">
-                Simulate Failed Payment
-              </SubmitButton>
-            </form>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              <p className="font-semibold">Online payment is not available yet.</p>
+              <p className="mt-1">This order has been saved, but no payment will be marked as received until a real payment provider is connected and confirms the transaction.</p>
+            </div>
             <Link
               href={intent.orderId ? `/dashboard/orders/${intent.orderId}` : booking ? `/dashboard/bookings/${booking.id}` : '/dashboard'}
               className="block rounded-lg py-2.5 text-center text-sm font-semibold text-slate-500 hover:text-slate-700"
@@ -175,8 +165,7 @@ export default async function PayPage({
 
           <p className="mt-5 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-500">
             <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-            This is a mock payment gateway for demonstration. No real money moves. A real provider (M-Pesa, Tigo Pesa,
-            card) plugs into the same PaymentIntent and webhook flow.
+            Payments are temporarily disabled while verified provider integration is completed. Do not send money to any number or account shown outside an official provider checkout.
           </p>
         </div>
       </div>

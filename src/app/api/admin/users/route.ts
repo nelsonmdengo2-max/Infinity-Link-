@@ -27,6 +27,9 @@ export async function PATCH(req: NextRequest) {
     const body = (await req.json()) as { action?: string; userId?: string; role?: string };
     const { userId } = body;
     const action = body.action ?? "";
+    if ((action === "assign_role" || action === "remove_role") && !session.roles.includes("SUPER_ADMIN")) {
+      throw new HttpError("Only a Super Admin can change user roles", 403);
+    }
     const user = await db.user.findUnique({ where: { id: userId ?? "" } });
     if (!user) throw new HttpError("User not found", 404);
 

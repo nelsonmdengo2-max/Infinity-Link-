@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           {/* actions */}
-          <AddToCartButtons productId={product.id} inStock={inStock} loggedIn={!!user} />
+          <AddToCartButtons productId={product.id} slug={product.slug} inStock={inStock} loggedIn={!!user} />
         </div>
       </div>
 

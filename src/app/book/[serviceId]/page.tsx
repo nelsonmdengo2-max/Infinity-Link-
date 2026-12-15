@@ -40,6 +40,7 @@ export default async function BookServicePage({ params }: { params: Promise<{ se
   };
 
   const avatar = pro.avatarUrl ?? avatarDataUri(pro.displayName);
+  // eslint-disable-next-line react-hooks/purity -- Server-rendered booking date boundary.
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   return (

@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { formatMoney, statusLabel } from "@/lib/constants";
 import { moneyNum } from "@/lib/money";
 import { vendorAvailableBalance, professionalAvailableBalance } from "@/lib/ledger";
@@ -50,6 +51,29 @@ export default async function AccountPage() {
       base="Customer"
       title={`Habari, ${session.user.name.split(" ")[0]} 👋`}
     >
+      <section className="mb-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div className="bg-gradient-to-r from-[#0B1F3A] to-[#115E59] px-5 py-5 text-white md:px-7">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/30 bg-white/10 text-2xl font-bold">
+              {proProfile?.avatarUrl ? <img src={proProfile.avatarUrl} alt={proProfile.displayName} className="h-full w-full object-cover" /> : session.user.name.slice(0,1).toUpperCase()}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-200">Your Infinity Link account</p>
+              <h2 className="mt-1 text-xl font-bold">{session.user.name}</h2>
+              <p className="mt-1 text-sm text-white/70">{proProfile ? "Customer · Professional" : vendorProfile ? "Customer · Vendor" : "Customer account"}{proProfile?.status ? ` · Professional status: ${statusLabel(proProfile.status)}` : ""}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {vendorProfile && <Link href="/vendor" className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">Vendor workspace</Link>}
+              {proProfile && <Link href="/pro" className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">Professional workspace</Link>}
+            </div>
+          </div>
+        </div>
+        <div className="grid gap-3 p-4 sm:grid-cols-3 md:px-7">
+          <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Account email</p><p className="mt-1 truncate text-sm font-semibold text-slate-800">{session.user.email}</p></div>
+          <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Account type</p><p className="mt-1 text-sm font-semibold text-slate-800">{proProfile ? "Professional & Customer" : vendorProfile ? "Vendor & Customer" : "Customer"}</p></div>
+          <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Member since</p><p className="mt-1 text-sm font-semibold text-slate-800">Infinity Link member</p></div>
+        </div>
+      </section>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <Stat label="Orders" value={orders.length} sub="recent 10" />
         <Stat label="Bookings" value={bookings.length} sub="recent 10" />
@@ -67,12 +91,12 @@ export default async function AccountPage() {
         {orders.length === 0 ? <div className="card-il p-6 text-sm text-slate-500">No orders yet — browse the marketplace.</div> : (
           <div className="card-il divide-y divide-slate-100">
             {orders.map((o) => (
-              <a key={o.id} href={`/orders/${o.orderNumber}`} className="flex flex-wrap items-center gap-2 px-4 py-3 hover:bg-brand-50">
+              <Link key={o.id} href={`/orders/${o.orderNumber}`} className="flex flex-wrap items-center gap-2 px-4 py-3 hover:bg-brand-50">
                 <span className="font-semibold text-navy-900 text-sm">{o.orderNumber}</span>
                 <span className="text-xs text-slate-500">{o.vendorOrders.map((v) => v.vendorProfile.businessName).join(", ")}</span>
                 <span className="ml-auto"><StatusBadge status={o.status} /></span>
                 <span className="font-bold text-navy-900 text-sm w-28 text-right">{formatMoney(o.total)}</span>
-              </a>
+              </Link>
             ))}
           </div>
         )}
@@ -101,7 +125,7 @@ export default async function AccountPage() {
       {/* quotations */}
       <section className="mb-8">
         <h2 className="text-lg font-bold text-navy-900 mb-3">My Quotation Requests</h2>
-        {projectRequests.length === 0 ? <div className="card-il p-6 text-sm text-slate-500">No requests yet — <a href="/request-quote" className="text-brand-600 font-semibold">request a quotation</a>.</div> : (
+        {projectRequests.length === 0 ? <div className="card-il p-6 text-sm text-slate-500">No requests yet — <Link href="/request-quote" className="text-brand-600 font-semibold">request a quotation</Link>.</div> : (
           <div className="space-y-4">
             {projectRequests.map((pr) => (
               <div key={pr.id} className="card-il p-4">
@@ -160,11 +184,11 @@ export default async function AccountPage() {
         <div className="card-il divide-y divide-slate-100">
           {notifications.length === 0 && <div className="p-4 text-sm text-slate-500">No notifications.</div>}
           {notifications.map((n) => (
-            <a key={n.id} href={n.link ?? "#"} className="flex items-start gap-3 px-4 py-3 hover:bg-brand-50">
+            <Link key={n.id} href={n.link ?? "#"} className="flex items-start gap-3 px-4 py-3 hover:bg-brand-50">
               <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${n.readAt ? "bg-slate-300" : "bg-teal-500"}`} />
               <div className="min-w-0"><div className="text-sm font-semibold text-navy-900">{n.title}</div><div className="text-xs text-slate-500 line-clamp-1">{n.body}</div></div>
               <span className="ml-auto text-xs text-slate-400 whitespace-nowrap">{new Date(n.createdAt).toLocaleDateString("en-GB")}</span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

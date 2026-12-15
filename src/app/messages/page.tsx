@@ -29,8 +29,14 @@ export default function MessagesPage() {
     fetch("/api/messages").then((r) => r.json()).then((d) => setConversations(d.conversations ?? []));
   }, []);
   useEffect(() => {
-    if (active) { loadThread(active); const t = setInterval(() => loadThread(active), 5000); return () => clearInterval(t); }
-    setThread(null);
+    if (!active) return;
+    // Defer the initial fetch callback so state updates happen after the effect commits.
+    const initial = window.setTimeout(() => { void loadThread(active); }, 0);
+    const t = window.setInterval(() => { void loadThread(active); }, 5000);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(t);
+    };
   }, [active, loadThread]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [thread?.messages.length]);
 
@@ -60,7 +66,7 @@ export default function MessagesPage() {
           ))}
         </div>
         <div className="card-il flex flex-col min-h-[420px]">
-          {!thread ? (
+          {!thread || thread.conversation.id !== active ? (
             <div className="p-6 text-sm text-slate-500 m-auto">Select a conversation to read and reply.</div>
           ) : (
             <>
