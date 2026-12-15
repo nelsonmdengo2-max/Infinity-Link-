@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   },
   description:
     'INFINITY LINK is Tanzania\u2019s marketplace for glass, aluminium, Alcobond and construction materials, plus verified professional installation services.',
+  icons: {
+    icon: [{ url: '/brand-icon.png', type: 'image/png', sizes: 'any' }],
+    shortcut: '/brand-icon.png',
+    apple: '/brand-icon.png',
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

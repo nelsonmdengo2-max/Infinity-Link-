@@ -18,7 +18,7 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<Reco
       <div className="mx-auto w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-4 flex justify-center">
-            <Logo size={48} />
+            <Logo height={52} />
           </div>
           <h1 className="text-2xl font-bold text-navy">Welcome back</h1>
           <p className="mt-1 text-sm text-slate-500">Log in to manage orders, bookings and your store.</p>
