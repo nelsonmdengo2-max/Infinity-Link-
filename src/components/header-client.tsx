@@ -42,7 +42,7 @@ export function HeaderMobile({ nav, userLinks, loginHref, registerLabel }: { nav
             role="dialog"
             aria-modal="true"
             aria-label="Main navigation"
-            className="absolute inset-y-0 right-0 flex w-[ min(88vw, 360px)] max-w-[88vw] flex-col overflow-y-auto bg-white shadow-2xl"
+            className="absolute inset-y-0 right-0 flex w-[min(88vw,360px)] max-w-[88vw] flex-col overflow-y-auto bg-white shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <span className="text-base font-bold text-navy">INFINITY LINK</span>
