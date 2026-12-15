@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { formatMoney, statusLabel } from "@/lib/constants";
 import { moneyNum } from "@/lib/money";
 import { vendorAvailableBalance, professionalAvailableBalance } from "@/lib/ledger";
@@ -62,8 +63,8 @@ export default async function AccountPage() {
               <p className="mt-1 text-sm text-white/70">{proProfile ? "Customer · Professional" : vendorProfile ? "Customer · Vendor" : "Customer account"}{proProfile?.status ? ` · Professional status: ${statusLabel(proProfile.status)}` : ""}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              {vendorProfile && <a href="/vendor" className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">Vendor workspace</a>}
-              {proProfile && <a href="/pro" className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">Professional workspace</a>}
+              {vendorProfile && <Link href="/vendor" className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">Vendor workspace</Link>}
+              {proProfile && <Link href="/pro" className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">Professional workspace</Link>}
             </div>
           </div>
         </div>
