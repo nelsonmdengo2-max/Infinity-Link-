@@ -61,6 +61,15 @@ export default async function VendorOverview() {
       base="Vendor"
       title="Vendor Overview"
     >
+      <section className="mb-6 flex flex-wrap items-center gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0B1F3A] to-[#0F766E] text-2xl font-bold text-white">{vendor.businessName.slice(0,1).toUpperCase()}</div>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Vendor workspace</p>
+          <h2 className="mt-1 text-xl font-bold text-navy-900">{shop?.name ?? vendor.businessName}</h2>
+          <p className="mt-1 text-sm text-slate-500">{vendor.businessName} · Manage products, orders and shop performance.</p>
+        </div>
+        <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${vendor.status === "APPROVED" ? "bg-teal-50 text-teal-700" : "bg-amber-50 text-amber-700"}`}>{statusLabel(vendor.status)}</span>
+      </section>
       {vendor.status !== "APPROVED" ? (
         <div className="card-il p-6 bg-amber-50 border-amber-200">
           <div className="font-bold text-navy-900">Application status: {statusLabel(vendor.status)}</div>
