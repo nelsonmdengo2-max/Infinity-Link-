@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, ChevronDown, Menu, X } from 'lucide-react';
+import { Bell, ChevronDown, LoaderCircle, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type NavLink = { href: string; label: string };
@@ -70,7 +70,7 @@ export function HeaderMobile({ nav, userLinks, loginHref, registerLabel }: { nav
                 {userLinks.map((item) => (
                   <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">{item.label}</Link>
                 ))}
-                <Link href="/logout" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-3 py-3 text-sm font-semibold text-rose-600 hover:bg-rose-50">Log Out</Link>
+                <Link href="/logout" onClick={() => { setLoggingOut(true); setOpen(false); }} aria-disabled={loggingOut} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-semibold text-rose-600 hover:bg-rose-50">{loggingOut && <LoaderCircle className="h-4 w-4 animate-spin" />} {loggingOut ? "Signing out..." : "Log Out"}</Link>
               </div>
             ) : (
               <div className="mt-auto border-t border-slate-200 p-4">
