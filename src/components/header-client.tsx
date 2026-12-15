@@ -88,6 +88,7 @@ export function HeaderMobile({ nav, userLinks, loginHref, registerLabel }: { nav
 
 export function UserMenu({ name, links }: { name: string; links: NavLink[] }) {
   const [open, setOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   return (
     <div className="relative">
       <button
@@ -116,8 +117,9 @@ export function UserMenu({ name, links }: { name: string; links: NavLink[] }) {
               </Link>
             ))}
             <div className="my-1 border-t border-slate-100" />
-            <Link href="/logout" role="menuitem" className="block rounded-lg px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50">
-              Log Out
+            <Link href="/logout" role="menuitem" aria-disabled={loggingOut} onClick={() => setLoggingOut(true)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50">
+              {loggingOut && <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {loggingOut ? "Signing out..." : "Log Out"}
             </Link>
           </div>
         </>
