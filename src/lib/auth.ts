@@ -9,7 +9,16 @@ export const SESSION_COOKIE = 'infinity_session';
 const ONE_WEEK_SECONDS = 60 * 60 * 24 * 7;
 
 function getSecretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET || 'infinity-link-development-secret-please-change';
+  const secret = process.env.AUTH_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('AUTH_SECRET must be configured in production.');
+    }
+    return new TextEncoder().encode('local-only-infinity-link-development-secret');
+  }
+  if (process.env.NODE_ENV === 'production' && secret.length < 32) {
+    throw new Error('AUTH_SECRET must contain at least 32 characters in production.');
+  }
   return new TextEncoder().encode(secret);
 }
 
