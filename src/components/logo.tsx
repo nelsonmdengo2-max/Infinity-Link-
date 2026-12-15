@@ -15,7 +15,7 @@ export function Logo({ height = 40, className = '' }: { height?: number; classNa
 export function LogoWordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center">
-      <Logo height={compact ? 36 : 44} />
+      <Logo height={compact ? 52 : 60} />
       <span className="sr-only">INFINITY LINK</span>
     </span>
   );
