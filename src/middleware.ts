@@ -5,7 +5,10 @@ const SESSION_COOKIE = 'infinity_session';
 const ADMIN_ROLES = ['SUPER_ADMIN', 'FINANCE_ADMIN', 'SUPPORT_ADMIN', 'MODERATOR'];
 
 function getSecretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET || 'infinity-link-development-secret-please-change';
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || (process.env.NODE_ENV === 'production' && secret.length < 32)) {
+    throw new Error('A strong AUTH_SECRET (at least 32 characters) is required.');
+  }
   return new TextEncoder().encode(secret);
 }
 
