@@ -6,14 +6,14 @@ import { Logo } from '@/components/logo';
 export async function SiteFooter() {
   const t = await getT();
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-white text-slate-700">
+    <footer className="mt-auto border-t border-white/10 bg-navy text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <span className="inline-flex items-center">
+            <span className="inline-flex items-center rounded-xl bg-white px-3.5 py-2.5">
               <Logo height={64} />
             </span>
-            <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">{t('footer.tagline')}</p>
+            <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">{t('footer.tagline')}</p>
             <div className="mt-5 space-y-2 text-sm text-slate-400">
               <p className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-accent" aria-hidden="true" /> Mikocheni B, Dar es Salaam, Tanzania
@@ -28,7 +28,7 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900">{t('footer.shop')}</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">{t('footer.shop')}</h3>
             <ul className="mt-4 space-y-2 text-sm">
               <li><Link href="/products" className="hover:text-accent">{t('nav.products')}</Link></li>
               <li><Link href="/professionals" className="hover:text-accent">{t('nav.professionals')}</Link></li>
@@ -48,7 +48,7 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} INFINITY LINK. {t('footer.rights')}</p>
           <p>Commission: products 10% / services 15% - registration always free</p>
         </div>
