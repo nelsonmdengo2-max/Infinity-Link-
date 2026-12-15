@@ -30,9 +30,13 @@ export default function MessagesPage() {
   }, []);
   useEffect(() => {
     if (!active) return;
-    loadThread(active);
-    const t = setInterval(() => loadThread(active), 5000);
-    return () => clearInterval(t);
+    // Defer the initial fetch callback so state updates happen after the effect commits.
+    const initial = window.setTimeout(() => { void loadThread(active); }, 0);
+    const t = window.setInterval(() => { void loadThread(active); }, 5000);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(t);
+    };
   }, [active, loadThread]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [thread?.messages.length]);
 
