@@ -6,7 +6,7 @@ export function Logo({ height = 40, className = '' }: { height?: number; classNa
       alt="INFINITY LINK - Online Marketing and Professional Services"
       width={480}
       height={160}
-      style={{ height, width: 'auto' }}
+      style={{ height, width: 'auto', mixBlendMode: 'multiply', objectFit: 'contain' }}
       className={className}
     />
   );
