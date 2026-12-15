@@ -92,15 +92,15 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-teal-200">
+      <section className="w-full min-w-0 overflow-hidden bg-navy text-white">
+        <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:gap-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:py-24">
+          <div className="min-w-0 max-w-full">
+            <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-teal-200">
               <BadgeCheck className="h-4 w-4" aria-hidden="true" />
               {t('hero.badge')}
             </p>
-            <h1 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.75rem]">{t('hero.title')}</h1>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">{t('hero.subtitle')}</p>
+            <h1 className="mt-5 max-w-full break-words text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.75rem]">{t('hero.title')}</h1>
+            <p className="mt-4 max-w-xl break-words text-sm leading-6 text-slate-300 sm:text-base">{t('hero.subtitle')}</p>
             <form action="/products" className="mt-6 max-w-xl" role="search">
               <div className="flex overflow-hidden rounded-xl bg-white p-1.5 shadow-lg">
                 <input
@@ -124,16 +124,16 @@ export default async function HomePage() {
               </LinkButton>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
             {[
               { k: '500+', v: 'Verified products' },
               { k: '120+', v: 'Active professionals' },
               { k: '2', v: 'Regions covered daily' },
               { k: '10/15%', v: 'Commission only, free registration' },
             ].map((stat) => (
-              <div key={stat.v} className="rounded-xl border border-white/10 bg-white/5 p-5">
-                <p className="text-2xl font-bold text-accent">{stat.k}</p>
-                <p className="mt-1 text-xs text-slate-300 sm:text-sm">{stat.v}</p>
+              <div key={stat.v} className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-5">
+                <p className="break-words text-xl font-bold text-accent sm:text-2xl">{stat.k}</p>
+                <p className="mt-1 break-words text-xs leading-5 text-slate-300 sm:text-sm">{stat.v}</p>
               </div>
             ))}
           </div>

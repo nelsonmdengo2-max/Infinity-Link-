@@ -66,7 +66,7 @@ export async function SiteHeader() {
     // block for position:fixed descendants, which trapped the mobile nav overlay
     // (fixed inset-0) inside the 64px header strip so the menu appeared not to open.
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-4">
+      <div className="mx-auto flex h-16 w-full min-w-0 max-w-7xl items-center gap-2 px-2.5 sm:gap-4 sm:px-4">
         <Link href="/" aria-label="INFINITY LINK home" className="shrink-0">
           <LogoWordmark compact />
         </Link>
@@ -85,7 +85,7 @@ export async function SiteHeader() {
           </div>
         </form>
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="ml-auto flex min-w-0 shrink items-center gap-1 sm:gap-2">
           <div className="flex items-center rounded-lg border border-slate-200 p-0.5" aria-label={t('lang.switch')}>
             {langButton('en', 'EN')}
             {langButton('sw', 'SW')}

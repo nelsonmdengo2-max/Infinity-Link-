@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+}
+
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+
 @theme {
   --color-navy: #0b1f3a;
   --color-navy-dark: #081528;
