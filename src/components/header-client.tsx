@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Bell, ChevronDown, Menu, X } from 'lucide-react';
@@ -11,10 +11,6 @@ export type NavLink = { href: string; label: string };
 export function HeaderMobile({ nav, userLinks, loginHref, registerLabel }: { nav: NavLink[]; userLinks: NavLink[]; loginHref: string; registerLabel: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   return (
     <div className="lg:hidden">
