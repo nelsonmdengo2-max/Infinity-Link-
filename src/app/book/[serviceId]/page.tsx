@@ -40,6 +40,8 @@ export default async function BookServicePage({ params }: { params: Promise<{ se
   };
 
   const avatar = pro.avatarUrl ?? avatarDataUri(pro.displayName);
+  // This is a server-rendered date default for the booking form.
+  // eslint-disable-next-line react-hooks/purity
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   return (
@@ -59,7 +61,6 @@ export default async function BookServicePage({ params }: { params: Promise<{ se
       <h1 className="mt-3 text-2xl font-bold text-navy sm:text-3xl">{t('book.title')}</h1>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
-        {/* Service summary */}
         <div className="space-y-6">
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">{service.category.name}</p>
@@ -79,7 +80,6 @@ export default async function BookServicePage({ params }: { params: Promise<{ se
             </div>
           </div>
 
-          {/* Professional card */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center gap-4">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-100">
@@ -120,7 +120,6 @@ export default async function BookServicePage({ params }: { params: Promise<{ se
           </div>
         </div>
 
-        {/* Booking form */}
         <aside>
           {service.pricingMethod === 'CUSTOM_QUOTATION' || !service.basePrice ? (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-6">

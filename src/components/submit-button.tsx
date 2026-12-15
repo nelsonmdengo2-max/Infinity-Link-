@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormStatus } from 'react-dom';
+import { LoaderCircle } from 'lucide-react';
 import { buttonClasses, type ButtonSize, type ButtonVariant } from '@/components/ui/button';
 
 export function SubmitButton({
@@ -17,8 +18,13 @@ export function SubmitButton({
 }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className={buttonClasses(variant, size, className)} {...rest}>
-      {pending ? pendingLabel : children}
+    <button type="submit" disabled={pending} aria-busy={pending} className={buttonClasses(variant, size, className)} {...rest}>
+      {pending ? (
+        <span className="inline-flex items-center justify-center gap-2">
+          <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+          {pendingLabel}
+        </span>
+      ) : children}
     </button>
   );
 }

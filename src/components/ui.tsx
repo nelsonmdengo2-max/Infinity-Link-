@@ -136,14 +136,20 @@ export function DashNav({ items, active, base }: { items: { href: string; label:
 
 export function DashShell({ nav, active, base, title, children }: { nav: React.ReactNode; active: string; base: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="container-il py-6">
-      <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-6">
-        <aside>{nav}</aside>
-        <main>
-          <h1 className="text-xl font-bold text-navy-900 mb-4">{title}</h1>
-          {children}
-        </main>
+    <div className="container-il py-7 md:py-9">
+      <div className="mb-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div className="relative isolate overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#12365A] to-[#0F766E] px-6 py-7 text-white md:px-8">
+          <div aria-hidden="true" className="absolute -right-12 -top-24 h-64 w-64 rounded-full border-[32px] border-white/5" />
+          <div aria-hidden="true" className="absolute right-28 -bottom-24 h-44 w-44 rounded-full bg-teal-300/10 blur-2xl" />
+          <div className="relative">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-200">{base} workspace · INFINITY LINK</p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70">Manage your activity, track progress and access your marketplace tools from one place.</p>
+          </div>
+        </div>
+        <div className="bg-slate-50/90 px-3 py-3 md:px-5">{nav}</div>
       </div>
+      <main className="min-w-0">{children}</main>
     </div>
   );
 }

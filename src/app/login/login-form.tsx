@@ -38,9 +38,9 @@ export function LoginForm({ next }: { next: string }) {
           Create an account
         </Link>
       </p>
-      <a href="/products" className={`${buttonClasses('ghost', 'sm')} mt-2 w-full`}>
+      <Link href="/products" className={`${buttonClasses('ghost', 'sm')} mt-2 w-full`}>
         Continue browsing without an account
-      </a>
+      </Link>
     </form>
   );
 }
