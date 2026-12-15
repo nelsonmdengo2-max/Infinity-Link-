@@ -50,7 +50,7 @@ export async function SiteFooter() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white">{t('footer.company')}</h3>
             <ul className="mt-4 space-y-3 text-sm">
-              <li><Link href="/about" className="transition hover:text-teal-200">About Infinity Link</Link></li>
+              <li><Link href="/request-quote" className="transition hover:text-teal-200">Request a quotation</Link></li>
               <li><Link href="/#how-it-works" className="transition hover:text-teal-200">{t('section.how')}</Link></li>
               <li><Link href="/login" className="transition hover:text-teal-200">{t('nav.login')}</Link></li>
             </ul>
@@ -71,7 +71,7 @@ export async function SiteFooter() {
               <Link href="/register?role=professional" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15">
                 <HardHat className="h-4 w-4" /> Join as Professional <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <Link href="/register?role=customer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15">
+              <Link href="/register" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15">
                 <ShoppingBag className="h-4 w-4" /> Join as Customer <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
