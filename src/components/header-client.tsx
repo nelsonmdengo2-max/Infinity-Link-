@@ -10,6 +10,7 @@ export type NavLink = { href: string; label: string };
 
 export function HeaderMobile({ nav, userLinks, loginHref, registerLabel }: { nav: NavLink[]; userLinks: NavLink[]; loginHref: string; registerLabel: string }) {
   const [open, setOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const pathname = usePathname();
 
   return (
