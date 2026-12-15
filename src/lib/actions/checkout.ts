@@ -206,23 +206,10 @@ export async function checkoutAction(_prev: CheckoutState, formData: FormData): 
   redirect(`/checkout/pay/${reference}`);
 }
 
-export async function paySuccessAction(formData: FormData): Promise<void> {
-  await requireUser('/checkout');
-  const reference = str(formData, 'reference');
-
-  const intent = await db.paymentIntent.findUnique({ where: { reference } });
-  if (!intent) redirect('/dashboard');
-  if (intent.status === 'CONFIRMED') redirect(settledDestination(intent.orderId, intent.bookingId));
-
-  await db.paymentIntent.update({
-    where: { id: intent.id },
-    data: { status: 'SENT', rawResponse: { simulated: 'success', at: new Date().toISOString() } },
-  });
-  await settlePaymentIntent(intent.id);
-  revalidatePath('/dashboard');
-  revalidatePath('/vendor');
-  revalidatePath('/pro-dashboard');
-  redirect(settledDestination(intent.orderId, intent.bookingId));
+export async function paySuccessAction(_formData: FormData): Promise<void> {
+  // A browser form submission is never proof that money was received.
+  // Only a verified payment-provider webhook may settle an intent.
+  throw new Error('Payment confirmation is unavailable until a real payment provider is configured.');
 }
 
 export async function payFailAction(formData: FormData): Promise<void> {
