@@ -97,6 +97,10 @@ export async function POST(req: NextRequest) {
       if (existing) throw new HttpError("Professional profile already exists", 409);
       const displayName = typeof body.displayName === "string" ? body.displayName.trim() : "";
       if (!displayName) throw new HttpError("Display name required", 400);
+      const avatarUrl = typeof body.avatarUrl === "string" ? body.avatarUrl : "";
+      if (!avatarUrl.startsWith("data:image/jpeg;base64,") || avatarUrl.length > 420_000) {
+        throw new HttpError("A valid compressed profile photo is required", 400);
+      }
       const physicalAddress = typeof body.physicalAddress === "string" && body.physicalAddress ? body.physicalAddress : null;
       const experienceYears = Math.max(0, Math.round(typeof body.experienceYears === "number" ? body.experienceYears : 0));
 
@@ -104,6 +108,7 @@ export async function POST(req: NextRequest) {
         data: {
           userId: session.user.id,
           displayName,
+          avatarUrl,
           slug: await uniqueProfessionalSlug(displayName),
           headline: typeof body.headline === "string" && body.headline ? body.headline : null,
           bio: typeof body.bio === "string" && body.bio ? body.bio : null,
