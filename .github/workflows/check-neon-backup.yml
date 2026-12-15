@@ -1,0 +1,39 @@
+
+name: Check Neon Backup Schema
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-schema:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Prisma schema
+        env:
+          DATABASE_URL: ${{ secrets.NEON_BACKUP_DATABASE_URL }}
+        run: |
+          npx prisma validate
+          npx prisma migrate diff \
+            --from-url "$DATABASE_URL" \
+            --to-schema-datamodel prisma/schema.prisma \
+            --script > schema-diff.sql
+
+      - name: Upload schema diff
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-backup-schema-diff
+          path: schema-diff.sql
+          if-no-files-found: error
