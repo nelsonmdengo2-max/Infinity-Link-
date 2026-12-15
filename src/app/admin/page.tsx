@@ -75,7 +75,7 @@ export default async function AdminOverview() {
         <Stat label="Published products" value={productsPublished} sub={`${ordersPaid} orders • ${bookingsPaid} bookings`} />
       </div>
 
-      <div className="card-il p-4 mb-6 text-sm">
+      <div className="card-il mb-6 rounded-2xl p-5 text-sm shadow-sm">
         <div className="font-bold text-navy-900 mb-2">Active global commission rules</div>
         {globalRules.length === 0 && <div className="text-slate-500">No global rules — defaults 10% products, 15% services apply.</div>}
         {globalRules.map((r) => (
@@ -87,7 +87,7 @@ export default async function AdminOverview() {
         <Link href="/admin/commission-rules" className="text-brand-600 font-semibold text-sm inline-block mt-2">Manage rules →</Link>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="mb-3"><h2 className="text-sm font-bold text-navy-900">Needs your attention</h2><p className="text-xs text-slate-500">Items waiting for review</p></div>\n      <div className="grid md:grid-cols-3 gap-4">
         <QueueCard title="Vendor applications" items={pendingVendorsList.map((v) => `${v.businessName} — ${v.user.name}`)} href="/admin/approvals" />
         <QueueCard title="Professional applications" items={pendingProsList.map((p) => `${p.displayName} — ${p.user.name}`)} href="/admin/approvals" />
         <QueueCard title="Products to moderate" items={pendingProductsList.map((p) => p.title)} href="/admin/approvals" />
@@ -98,7 +98,7 @@ export default async function AdminOverview() {
 
 function QueueCard({ title, items, href }: { title: string; items: string[]; href: string }) {
   return (
-    <div className="card-il p-4">
+    <div className="card-il rounded-2xl p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-center justify-between mb-2">
         <div className="font-bold text-navy-900 text-sm">{title}</div>
         <Link href={href} className="text-xs font-semibold text-brand-600">Review →</Link>
