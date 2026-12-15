@@ -15,7 +15,7 @@ export default async function PayPage({ params, searchParams }: { params: Promis
 
   let title = "";
   let amount: MoneyInput = 0;
-  let backLink = "/account";
+  const backLink = "/account";
 
   if (type === "booking") {
     const b = await db.booking.findUnique({ where: { bookingNumber: ref }, include: { professional: true, service: true } });
