@@ -133,14 +133,22 @@ export function OnboardingForm({ type, productCats, proCats, regions }: { type: 
         <Row label="Business name (if any)"><input className="input-il" value={p.businessName} onChange={(e) => setP({ ...p, businessName: e.target.value })} /></Row>
       </div>
       <Row label="Professional profile photo *">
-        <div className="flex items-center gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
-          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-white">
-            {avatarUrl ? <img src={avatarUrl} alt="Profile photo preview" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-2xl text-slate-300">👤</div>}
+        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 sm:flex-row sm:items-center">
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-white bg-slate-100 shadow-md ring-1 ring-slate-200">
+            {avatarUrl ? <img src={avatarUrl} alt="Professional profile photo preview" className="h-full w-full object-cover" /> : <div className="text-3xl text-slate-300">👤</div>}
           </div>
           <div className="min-w-0 flex-1">
-            <input type="file" accept="image/jpeg,image/png,image/webp" required={!avatarUrl} onChange={(e) => void handleAvatar(e.target.files?.[0])} className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:font-semibold file:text-navy-900" />
-            <p className="mt-1 text-xs text-slate-500">JPG, PNG or WEBP. Max 8 MB; automatically cropped and compressed.</p>
-            {avatarError && <p className="mt-1 text-xs text-rose-600">{avatarError}</p>}
+            <p className="text-sm font-semibold text-navy-900">{avatarUrl ? "Your profile photo is ready" : "Add a clear photo of yourself"}</p>
+            <p className="mt-1 text-xs leading-5 text-slate-500">Your photo will appear on your public professional profile and in professional search results so customers can recognise you.</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <label htmlFor="professional-avatar" className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800">
+                {avatarUrl ? "Change photo from device" : "Choose photo from device"}
+              </label>
+              {avatarUrl && <button type="button" onClick={() => setAvatarUrl("")} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Remove</button>}
+              <input id="professional-avatar" type="file" accept="image/jpeg,image/png,image/webp" required={!avatarUrl} onChange={(e) => void handleAvatar(e.target.files?.[0])} className="sr-only" />
+            </div>
+            <p className="mt-2 text-xs text-slate-400">JPG, PNG or WEBP · Maximum 8 MB · Cropped and compressed automatically.</p>
+            {avatarError && <p className="mt-1 text-xs font-medium text-rose-600">{avatarError}</p>}
           </div>
         </div>
       </Row>
