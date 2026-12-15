@@ -16,7 +16,9 @@ export function OnboardingForm({ type, productCats, proCats, regions }: { type: 
     contactPhone: "", contactEmail: "", address: "", regNumber: "",
     deliveryFee: "5000", freeAbove: "",
   });
-  const [p, setP] = useState({ displayName: "", businessName: "", headline: "", bio: "", experienceYears: "2", hourlyRate: "", workingHours: "Mon-Sat 08:00-18:00", physicalAddress: "" });\n  const [avatarUrl, setAvatarUrl] = useState("");\n  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [p, setP] = useState({ displayName: "", businessName: "", headline: "", bio: "", experienceYears: "2", hourlyRate: "", workingHours: "Mon-Sat 08:00-18:00", physicalAddress: "" });
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarError, setAvatarError] = useState<string | null>(null);
   const [pCatIds, setPCatIds] = useState<string[]>(proCats.slice(0, 1).map((c) => c.id));
   const [regionId, setRegionId] = useState(regions[0]?.id ?? "");
 
