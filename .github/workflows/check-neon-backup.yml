@@ -1,11 +1,11 @@
 
-name: Check Neon Backup Schema
+name: Apply Schema to Neon Backup
 
 on:
   workflow_dispatch:
 
 jobs:
-  check-schema:
+  apply-schema:
     runs-on: ubuntu-latest
 
     steps:
@@ -15,13 +15,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Check Prisma schema
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Validate and generate SQL
         env:
           DATABASE_URL: ${{ secrets.NEON_BACKUP_DATABASE_URL }}
         run: |
@@ -31,9 +36,28 @@ jobs:
             --to-schema-datamodel prisma/schema.prisma \
             --script > schema-diff.sql
 
-      - name: Upload schema diff
+      - name: Verify backup database
+        env:
+          DATABASE_URL: ${{ secrets.NEON_BACKUP_DATABASE_URL }}
+        run: |
+          DB_HOST=$(node -e 'console.log(new URL(process.env.DATABASE_URL).hostname)')
+          if [ "$DB_HOST" != "ep-delicate-unit-av922oll-pooler.c-11.us-east-1.aws.neon.tech" ]; then
+            echo "STOP: Database is not the approved backup branch."
+            exit 1
+          fi
+
+      - name: Apply schema in one transaction
+        env:
+          DATABASE_URL: ${{ secrets.NEON_BACKUP_DATABASE_URL }}
+        run: |
+          psql "$DATABASE_URL" \
+            --set ON_ERROR_STOP=on \
+            --single-transaction \
+            --file=schema-diff.sql
+
+      - name: Upload schema report
         uses: actions/upload-artifact@v4
         with:
-          name: neon-backup-schema-diff
+          name: neon-backup-schema-applied
           path: schema-diff.sql
           if-no-files-found: error
