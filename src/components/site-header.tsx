@@ -62,7 +62,10 @@ export async function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    // No backdrop-blur here: backdrop-filter turns this header into the containing
+    // block for position:fixed descendants, which trapped the mobile nav overlay
+    // (fixed inset-0) inside the 64px header strip so the menu appeared not to open.
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-4">
         <Link href="/" aria-label="INFINITY LINK home" className="shrink-0">
           <LogoWordmark compact />
