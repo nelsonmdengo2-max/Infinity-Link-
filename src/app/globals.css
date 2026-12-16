@@ -25,6 +25,96 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---------------------------------------------------------------------------
+   Shared component classes used across dashboards and forms.
+   These were referenced everywhere but never defined, so buttons rendered as
+   plain links and cards without surfaces. Wrapped in @layer components so
+   Tailwind utilities (bg-navy-900, text-white, ...) can still override them.
+--------------------------------------------------------------------------- */
+@layer components {
+  .container-il {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem; /* 7xl — pages narrow it with max-w-* when needed */
+    padding-inline: 1rem;
+  }
+
+  .card-il {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  }
+
+  .chip-il {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .btn-il {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    text-align: center;
+  }
+
+  .btn-il:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-il.btn-primary {
+    background-color: var(--color-navy);
+    color: #ffffff;
+  }
+  .btn-il.btn-primary:hover {
+    background-color: var(--color-navy-dark);
+  }
+
+  .btn-il.btn-accent {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+  .btn-il.btn-accent:hover {
+    background-color: var(--color-accent-dark);
+  }
+
+  .btn-il.btn-outline {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .btn-il.btn-outline:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    background-color: var(--color-brand-50);
+  }
+
+  .btn-il.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+  .btn-il.btn-danger:hover {
+    background-color: #b91c1c;
+  }
+}
+
 body {
   background-color: #ffffff;
   color: #1e293b;
