@@ -292,4 +292,9 @@ export const en: Record<string, string> = {
   'footer.support': 'Support',
   'footer.terms': 'Terms of Service',
   'footer.privacy': 'Privacy Policy',
+  'footer.joinCtaTitle': 'Grow your business with INFINITY LINK',
+  'footer.joinCtaText': 'Sell products or offer professional services to customers across Tanzania. Registration is free — commission is deducted only when you earn.',
+  'footer.joinVendor': 'Join as a Vendor',
+  'footer.joinPro': 'Join as a Professional',
+  'footer.followUs': 'Follow us',
 };
