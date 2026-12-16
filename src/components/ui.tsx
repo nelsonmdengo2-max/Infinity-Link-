@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getSession } from "@/lib/auth";
 import { formatMoney, statusLabel } from "@/lib/constants";
 import type { MoneyInput } from "@/lib/money";
 
@@ -60,10 +61,20 @@ export function StatusBadge({ status }: { status: string }) {
 }
 
 // ---------- cards ----------
-export function Stat({ label, value, sub, accent }: { label: string; value: React.ReactNode; sub?: string; accent?: boolean }) {
+export function Stat({ label, value, sub, accent, icon }: { label: string; value: React.ReactNode; sub?: string; accent?: boolean; icon?: React.ReactNode }) {
   return (
     <div className={`card-il p-4 ${accent ? "bg-navy-900 text-white border-navy-900" : ""}`}>
-      <div className={`text-xs font-medium uppercase tracking-wide ${accent ? "text-teal-400" : "text-slate-500"}`}>{label}</div>
+      <div className="flex items-start justify-between gap-2">
+        <div className={`text-xs font-medium uppercase tracking-wide ${accent ? "text-teal-400" : "text-slate-500"}`}>{label}</div>
+        {icon && (
+          <span
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${accent ? "bg-white/10 text-teal-400" : "bg-brand-50 text-brand-600"}`}
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+        )}
+      </div>
       <div className="mt-1 text-xl font-bold truncate">{value}</div>
       {sub && <div className={`mt-0.5 text-xs ${accent ? "text-white/70" : "text-slate-500"}`}>{sub}</div>}
     </div>
@@ -134,22 +145,57 @@ export function DashNav({ items, active, base }: { items: { href: string; label:
   );
 }
 
-export function DashShell({ nav, active, base, title, children }: { nav: React.ReactNode; active: string; base: string; title: string; children: React.ReactNode }) {
+export async function DashShell({ nav, active, base, title, children }: { nav: React.ReactNode; active: string; base: string; title: string; children: React.ReactNode }) {
+  const session = await getSession();
+  const name = session?.user.name ?? "Account";
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join("") || "U";
+  const roleLabel = session?.roles.includes("SUPER_ADMIN")
+    ? "Platform Administration"
+    : session?.vendorProfile
+      ? `Vendor — ${session.vendorProfile.businessName}`
+      : session?.professionalProfile
+        ? `Professional — ${session.professionalProfile.displayName}`
+        : "Customer account";
+  const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
   return (
-    <div className="container-il py-7 md:py-9">
-      <div className="mb-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="relative isolate overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#12365A] to-[#0F766E] px-6 py-7 text-white md:px-8">
-          <div aria-hidden="true" className="absolute -right-12 -top-24 h-64 w-64 rounded-full border-[32px] border-white/5" />
-          <div aria-hidden="true" className="absolute right-28 -bottom-24 h-44 w-44 rounded-full bg-teal-300/10 blur-2xl" />
-          <div className="relative">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-200">{base} workspace · INFINITY LINK</p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70">Manage your activity, track progress and access your marketplace tools from one place.</p>
-          </div>
-        </div>
-        <div className="bg-slate-50/90 px-3 py-3 md:px-5">{nav}</div>
+    <div className="container-il py-6">
+      <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-6">
+        <aside>{nav}</aside>
+        <main>
+          <section className="mb-5 flex flex-wrap items-center gap-4 rounded-xl bg-navy-900 bg-gradient-to-r from-navy-950 to-navy-900 p-5 text-white shadow-sm">
+            <span
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-base font-bold text-white"
+              aria-hidden="true"
+            >
+              {initials}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-base font-bold">{name}</div>
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <span className="rounded-full bg-white/10 px-2 py-0.5 font-semibold text-teal-400">{roleLabel}</span>
+                <span>{today}</span>
+              </div>
+            </div>
+            {session?.professionalProfile?.slug ? (
+              <Link href={`/pro/${session.professionalProfile.slug}`} className="rounded-lg border border-white/25 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10">
+                View public profile
+              </Link>
+            ) : session?.vendorProfile?.slug ? (
+              <Link href={`/shop/${session.vendorProfile.slug}`} className="rounded-lg border border-white/25 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10">
+                View public shop
+              </Link>
+            ) : null}
+          </section>
+          <h1 className="text-xl font-bold text-navy-900 mb-4">{title}</h1>
+          {children}
+        </main>
       </div>
-      <main className="min-w-0">{children}</main>
     </div>
   );
 }
