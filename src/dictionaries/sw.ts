@@ -295,6 +295,11 @@ export const sw: Record<string, string> = {
   'footer.support': 'Usaidizi',
   'footer.terms': 'Masharti ya Huduma',
   'footer.privacy': 'Sera ya Faragha',
+  'footer.joinCtaTitle': 'Endeleza biashara yako na INFINITY LINK',
+  'footer.joinCtaText': 'Uza bidhaa au toa huduma za kitaalamu kwa wateja kote Tanzania. Usajili ni bure — kamisheni inakatwa tu unapopata kipato.',
+  'footer.joinVendor': 'Jiunge kama Muuzaji',
+  'footer.joinPro': 'Jiunge kama Mtaalamu',
+  'footer.followUs': 'Tufuate',
 };
 
 // Ensure the Kiswahili dictionary never misses a key that exists in English.
