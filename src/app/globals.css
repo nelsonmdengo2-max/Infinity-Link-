@@ -1,31 +1,20 @@
 @import "tailwindcss";
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-body {
-  min-width: 320px;
-}
-
-img, video, iframe, canvas, svg {
-  max-width: 100%;
-}
-
 @theme {
   --color-navy: #0b1f3a;
   --color-navy-dark: #081528;
+  /* Shades referenced across dashboards (text-navy-900, bg-brand-50, ...) —
+     without these tokens Tailwind 4 silently emits nothing for those classes. */
+  --color-navy-900: #0b1f3a;
+  --color-navy-950: #061021;
   --color-brand: #1d4ed8;
   --color-brand-dark: #173db0;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
   --color-accent: #14b8a6;
   --color-accent-dark: #0e9384;
   --color-surface: #f1f5f9;

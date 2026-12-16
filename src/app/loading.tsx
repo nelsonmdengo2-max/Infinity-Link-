@@ -1,18 +1,18 @@
-export default function Loading() {
+import { Loader2 } from 'lucide-react';
+import { PageSkeleton } from '@/components/page-skeleton';
+
+/**
+ * Root loading boundary: any route without its own loading.tsx shows this
+ * instantly while the server renders, so taps never feel dead on mobile.
+ */
+export default function RootLoading() {
   return (
-    <div className="container-il py-8 animate-pulse" role="status" aria-label="Loading page">
-      <div className="mb-6 h-7 w-56 rounded-lg bg-slate-200" />
-      <div className="mb-5 h-4 max-w-md rounded bg-slate-100" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2, 3, 4, 5].map((item) => (
-          <div key={item} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="mb-4 h-4 w-2/5 rounded bg-slate-200" />
-            <div className="mb-3 h-8 w-3/5 rounded bg-slate-100" />
-            <div className="h-3 w-4/5 rounded bg-slate-100" />
-          </div>
-        ))}
-      </div>
-      <span className="sr-only">Loading…</span>
+    <div className="mx-auto max-w-7xl px-4 py-10" role="status" aria-live="polite">
+      <p className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-400">
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        Loading...
+      </p>
+      <PageSkeleton />
     </div>
   );
 }
